@@ -1,0 +1,91 @@
+[tool.poetry]
+name = "team-mood-tracker"
+version = "0.1.0"
+description = "FastAPI + Streamlit team mood tracking application"
+authors = ["Team Mood Tracker"]
+readme = "README.md"
+packages = [{ include = "team_mood_tracker", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.135.3"
+uvicorn = { extras = ["standard"], version = "^0.35.0" }
+sqlalchemy = "^2.0.40"
+pydantic-settings = "^2.9.1"
+streamlit = "^1.45.0"
+httpx = "^0.28.1"
+pandas = "^2.2.3"
+plotly = "^6.0.0"
+starlette = "^0.49.1"
+
+[tool.poetry.group.dev.dependencies]
+bandit = "^1.8.3"
+black = "^26.3.1"
+interrogate = "^1.7.0"
+mypy = "^1.15.0"
+pip-audit = "^2.8.0"
+pytest = "^8.3.5"
+pytest-cov = "^6.0.0"
+radon = "^6.0.1"
+ruff = "^0.11.7"
+locust = "^2.37.2"
+pre-commit = "^4.2.0"
+
+[tool.poetry.scripts]
+team-mood-api = "team_mood_tracker.presentation.api.main:run"
+team-mood-ui = "team_mood_tracker.frontend.streamlit_app:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["team_mood_tracker"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=80"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/team_mood_tracker"]
+branch = true
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["team_mood_tracker"]
+check_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["pandas", "pandas.*", "plotly", "plotly.*", "streamlit", "streamlit.*"]
+ignore_missing_imports = true
+
+[tool.interrogate]
+fail-under = 100
+ignore-init-method = false
+ignore-init-module = false
+ignore-magic = false
+ignore-semiprivate = false
+ignore-private = false
+ignore-property-decorators = false
+ignore-overloaded-functions = false
+verbose = 2
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
